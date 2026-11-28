@@ -1,5 +1,0 @@
-/**!
- * @author TheShovel https://github.com/TheShovel/
- * @copyright MIT License
- * Do not remove this comment
- */
