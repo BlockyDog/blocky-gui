@@ -29,11 +29,13 @@ class SpriteLibrary extends React.PureComponent {
         };
     }
     componentDidMount () {
-        if (this.state.data.then) {
-            this.state.data.then(data => this.setState({
-                data
-            }));
-        }
+        const builtIn = this.state.data.then ? this.state.data : Promise.resolve(this.state.data);
+        const custom  = fetch('/api/sprites/catalog', {credentials: 'same-origin'})
+            .then(r => r.ok ? r.json() : [])
+            .catch(() => []);
+        Promise.all([builtIn, custom]).then(([builtin, extra]) => {
+            this.setState({data: [...extra, ...builtin]});
+        });
     }
     handleItemSelect (item) {
         // Randomize position of library sprite
