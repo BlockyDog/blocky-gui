@@ -71,15 +71,22 @@ const projectData = translateFunction => {
                 currentCostume: 0,
                 costumes: [
                     {
-                        // The Ninja mascot, like Scratch's cat.
-                        assetId: 'c2706108ca8df3c46733da80045e1beb',
+                        assetId: '06253876f73dd4b495df6d001f5d6dbb',
                         name: translator(messages.costume, {index: 1}),
                         bitmapResolution: 1,
-                        md5ext: 'c2706108ca8df3c46733da80045e1beb.svg',
+                        md5ext: '06253876f73dd4b495df6d001f5d6dbb.svg',
                         dataFormat: 'svg',
-                        // The middle of the whole drawing, headband tails included.
-                        rotationCenterX: 64.57931108192489,
-                        rotationCenterY: 100.59443729001381
+                        rotationCenterX: 37.850105488599695,
+                        rotationCenterY: 51.22987657581044
+                    },
+                    {
+                        assetId: 'e62d3aeee7493de1c3f76f851b6413af',
+                        name: translator(messages.costume, {index: 2}),
+                        bitmapResolution: 1,
+                        md5ext: 'e62d3aeee7493de1c3f76f851b6413af.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 39.273571939861654,
+                        rotationCenterY: 50.42851685222263
                     }
                 ],
                 sounds: [

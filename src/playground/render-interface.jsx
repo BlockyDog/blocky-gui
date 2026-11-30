@@ -64,7 +64,7 @@ class Interface extends React.Component {
     }
     handleUpdateProjectTitle (title, isDefault) {
         if (isDefault || !title) {
-            document.title = `${APP_NAME} - Think like a Ninja. Code like a Pro.`;
+            document.title = `${APP_NAME} - Create and share projects`;
         } else {
             document.title = `${title} on ${APP_NAME}`;
         }

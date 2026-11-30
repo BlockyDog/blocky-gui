@@ -98,8 +98,10 @@ const ProjectSaverHOC = function (WrappedComponent) {
             //
             // don't try to create or save immediately after trying to create
             if (prevProps.isCreatingNew) return;
-            // if we're newly able to create this project, create it!
-            if (this.isShowingCreatable(this.props) && !this.isShowingCreatable(prevProps)) {
+            // Only create once the user has actually changed something — avoids
+            // saving an empty project just because the editor opened.
+            if (this.props.projectChanged && this.isShowingCreatable(this.props) &&
+                (!this.isShowingCreatable(prevProps) || !prevProps.projectChanged)) {
                 this.props.onCreateProject();
             }
 
@@ -107,10 +109,11 @@ const ProjectSaverHOC = function (WrappedComponent) {
             //
             // don't try to save immediately after trying to save
             if (prevProps.isUpdating) return;
-            // if we're newly able to save this project, save it!
+            // Only save when something actually changed.
             const becameAbleToSave = this.props.canSave && !prevProps.canSave;
             const becameShared = this.props.isShared && !prevProps.isShared;
-            if (this.props.isShowingSaveable && (becameAbleToSave || becameShared)) {
+            if (this.props.isShowingSaveable && (becameAbleToSave || becameShared) &&
+                this.props.projectChanged) {
                 this.props.onAutoUpdateProject();
             }
         }

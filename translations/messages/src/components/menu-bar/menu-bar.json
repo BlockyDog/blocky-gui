@@ -136,8 +136,8 @@
   },
   {
     "id": "ninja.menuBar.join",
-    "description": "Link for creating a Ninja account",
-    "defaultMessage": "Join Ninja"
+    "description": "Link for creating a Blocky.dog account",
+    "defaultMessage": "Join Blocky.dog"
   },
   {
     "id": "gui.menuBar.signIn",

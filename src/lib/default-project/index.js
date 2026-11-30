@@ -3,7 +3,8 @@ import projectData from './project-data';
 /* eslint-disable import/no-unresolved */
 import overrideDefaultProject from '!arraybuffer-loader!./override-default-project.sb3';
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg';
-import mascot from '!raw-loader!./Sprite1.svg';
+import costume1 from '!raw-loader!./06253876f73dd4b495df6d001f5d6dbb.svg';
+import costume2 from '!raw-loader!./e62d3aeee7493de1c3f76f851b6413af.svg';
 /* eslint-enable import/no-unresolved */
 import {TextEncoder} from '../tw-text-encoder';
 
@@ -44,11 +45,15 @@ const defaultProject = translator => {
         dataFormat: 'SVG',
         data: encoder.encode(backdrop)
     }, {
-        // The Ninja mascot (Sprite1's costume1).
-        id: 'c2706108ca8df3c46733da80045e1beb',
+        id: '06253876f73dd4b495df6d001f5d6dbb',
         assetType: 'ImageVector',
         dataFormat: 'SVG',
-        data: encoder.encode(mascot)
+        data: encoder.encode(costume1)
+    }, {
+        id: 'e62d3aeee7493de1c3f76f851b6413af',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(costume2)
     }, {
         // sound1: one sample of silence (scratch-storage's default sound).
         id: 'b586745b98e94d7574f7f7b48d831e20',

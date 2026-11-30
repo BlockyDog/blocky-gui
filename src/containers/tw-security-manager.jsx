@@ -25,12 +25,15 @@ const manuallyTrustExtension = url => {
  */
 const bundledExtensionRoot = new URL(`${process.env.ROOT}ninja-extensions/`, location.href).href;
 
+const wwwBundledExtensionRoot = bundledExtensionRoot.replace('://blocky.dog/', '://www.blocky.dog/');
+
 const isTrustedExtension = url => (
     // Always trust our official extension repostiory.
     url.startsWith('https://extensions.turbowarp.org/') ||
 
-    // Extensions vendored into Ninja's own build.
+    // Extensions vendored into Ninja's own build (with or without www.).
     url.startsWith(bundledExtensionRoot) ||
+    url.startsWith(wwwBundledExtensionRoot) ||
 
     // For development.
     url.startsWith('http://localhost:8000/') ||
@@ -137,6 +140,7 @@ let allowedGeolocation = false;
 const SECURITY_MANAGER_METHODS = [
     'getSandboxMode',
     'canLoadExtensionFromProject',
+    'rewriteExtensionURL',
     'canFetch',
     'canOpenWindow',
     'canRedirect',
@@ -244,6 +248,28 @@ class TWSecurityManagerComponent extends React.Component {
             return 'unsandboxed';
         }
         return 'iframe';
+    }
+
+    rewriteExtensionURL (url) {
+        try {
+            const parsed = new URL(url);
+            if (parsed.hostname === 'ninja.greninja.xyz') {
+                // Redirect old Ninja site extensions to our local copies.
+                // The old site used /ide/ as a path prefix; strip it.
+                const localPath = parsed.pathname.replace(/^\/ide\//, '/');
+                const rewritten = new URL(localPath, location.origin).href;
+                log.info(`Rewrote extension URL ${url} → ${rewritten}`);
+                return Promise.resolve(rewritten);
+            }
+            if (parsed.hostname === 'www.blocky.dog') {
+                // Projects saved with www. in the URL; redirect to the canonical host.
+                parsed.hostname = 'blocky.dog';
+                const rewritten = parsed.href;
+                log.info(`Rewrote extension URL ${url} → ${rewritten}`);
+                return Promise.resolve(rewritten);
+            }
+        } catch (e) { /* not a valid URL, pass through */ }
+        return Promise.resolve(url);
     }
 
     handleChangeUnsandboxed (e) {

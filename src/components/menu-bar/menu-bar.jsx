@@ -15,6 +15,7 @@ import AccountNav from './account-nav.jsx';
 import CommunityButton from './community-button.jsx';
 import ShareButton from './share-button.jsx';
 import CollabShareMenu from '../ninja/collab-share-menu.jsx';
+import collabStyles from '../ninja/collab-share-menu.css';
 import {CollabOnline} from '../ninja/collab-presence.jsx';
 import {ComingSoonTooltip} from '../coming-soon/coming-soon.jsx';
 import Divider from '../divider/divider.jsx';
@@ -35,7 +36,7 @@ import MessagesButton from './ninja-messages-button.jsx';
 import TWSaveStatus from './tw-save-status.jsx';
 import TWNews from './tw-news.jsx';
 
-import {openNinjaExportModal, openTipsLibrary, openRestorePointModal} from '../../reducers/modals';
+import {openNinjaExportModal, openTipsLibrary, openRestorePointModal, openNinjaCollabModal} from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
 import {
     isTimeTravel220022BC,
@@ -98,7 +99,8 @@ import addonsIcon from './addons.svg';
 import errorIcon from './tw-error.svg';
 import advancedIcon from './tw-advanced.svg';
 
-import ninjaLogo from './ninja-logo.png';
+import ninjaLogo from './blocky-logo.svg';
+import blockyDog from './blocky-dog.svg';
 import ninetiesLogo from './nineties_logo.svg';
 import catLogo from './cat_logo.svg';
 import prehistoricLogo from './prehistoric-logo.svg';
@@ -505,16 +507,34 @@ class MenuBar extends React.Component {
                 <div className={styles.mainMenu}>
                     <div className={styles.fileGroup}>
                         <div className={classNames(styles.menuBarItem)}>
-                            <img
-                                id="logo_img"
-                                alt="Ninja"
-                                className={classNames(styles.scratchLogo, {
-                                    [styles.clickable]: typeof this.props.onClickLogo !== 'undefined'
-                                })}
-                                draggable={false}
-                                src={this.props.logo || ninjaLogo}
+                            <div
+                                style={{display: 'flex', alignItems: 'center', gap: '8px', cursor: typeof this.props.onClickLogo !== 'undefined' ? 'pointer' : 'default'}}
                                 onClick={this.props.onClickLogo}
-                            />
+                            >
+                                <img
+                                    src={blockyDog}
+                                    alt=""
+                                    draggable={false}
+                                    style={{height: '36px', width: 'auto'}}
+                                />
+                                <span style={{color: '#fff', fontWeight: 700, fontSize: '16px', fontFamily: "Arial, sans-serif", lineHeight: 1, whiteSpace: 'nowrap'}}>
+                                    {'Blocky.dog'}
+                                </span>
+                                <span style={{
+                                    fontSize: "10px", 
+                                    fontWeight: 700,
+                                    letterSpacing: ".07em",
+                                    textTransform: "uppercase",
+                                    background: "rgba(76, 151, 255, .15)",
+                                    color: "#4c97ff",
+                                    border: "1px solid rgba(76, 151, 255, .3)",
+                                    borderRadius: "4px",
+                                    padding: "2px 6px",
+                                    lineHeight: "1.4"
+                                }}>
+                                    {'BETA'}
+                                </span>
+                            </div>
                         </div>
                         {this.props.errors.length > 0 && <div>
                             <MenuLabel
@@ -914,6 +934,13 @@ class MenuBar extends React.Component {
                             </MenuBarItemTooltip>
                         </div>
                     ) : null}
+                    {this.props.canSave && this.props.projectId && this.props.projectId !== '0' &&
+                        (this.props.isShowingProject || this.props.isUpdating) && (
+                        <Button
+                            className={classNames(styles.menuBarButton, collabStyles.collabNavButton)}
+                            onClick={this.props.onOpenCollab}
+                        >{'Collab'}</Button>
+                    )}
                     {this.props.enableCommunity && this.props.projectId && this.props.projectId !== '0' &&
                         (this.props.isShowingProject || this.props.isUpdating) && (
                         <div className={classNames(styles.menuBarItem)}>
@@ -943,6 +970,16 @@ class MenuBar extends React.Component {
                         <TWSaveStatus
                             showSaveFilePicker={this.props.showSaveFilePicker}
                         />
+                    )}
+                    {this.props.sessionExists && this.props.username && !this.props.canSave &&
+                        this.props.projectId && this.props.projectId !== '0' && (
+                        <button
+                            className={classNames(styles.menuBarItem, styles.hoverable)}
+                            style={{background: '#3cb371', color: '#fff', borderRadius: '4px', padding: '0 12px', fontWeight: 600, border: 'none', cursor: 'pointer'}}
+                            onClick={this.props.onClickRemix}
+                        >
+                            {'⟳ Remix'}
+                        </button>
                     )}
                     {this.props.sessionExists && (this.props.username ? (
                         <React.Fragment>
@@ -991,8 +1028,8 @@ class MenuBar extends React.Component {
                                 onMouseUp={this.props.onOpenRegistration}
                             >
                                 <FormattedMessage
-                                    defaultMessage="Join Ninja"
-                                    description="Link for creating a Ninja account"
+                                    defaultMessage="Join Blocky.dog"
+                                    description="Link for creating a Blocky.dog account"
                                     id="ninja.menuBar.join"
                                 />
                             </div>
@@ -1093,6 +1130,7 @@ MenuBar.propTypes = {
     onClickExport: PropTypes.func,
     onClickNewWindow: PropTypes.func,
     onClickRemix: PropTypes.func,
+    onOpenCollab: PropTypes.func,
     onClickSave: PropTypes.func,
     onClickSaveAsCopy: PropTypes.func,
     onClickSettings: PropTypes.func,
@@ -1197,6 +1235,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
         dispatch(setFileHandle(null));
     },
     onClickRemix: () => dispatch(remixProject()),
+    onOpenCollab: () => dispatch(openNinjaCollabModal()),
     onClickSave: () => dispatch(manualUpdateProject()),
     onClickSaveAsCopy: () => dispatch(saveProjectAsCopy()),
     onSeeCommunity: ownProps.onSeeCommunity || (() => dispatch(setPlayer(true))),

@@ -34,3 +34,7 @@
 .popout .collab-button {
     background: $pen-primary;
 }
+
+.collabNavButton {
+    background: $motion-primary;
+}

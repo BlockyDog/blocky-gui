@@ -84,9 +84,7 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
                             this.props.onSetProjectTitle(title);
                         }
                         const authorName = data.author.username;
-                        // Scratch's own CDN rather than a third-party proxy.
-                        const authorThumbnail = data.author.profile && data.author.profile.images ?
-                            data.author.profile.images['50x50'] : '';
+                        const authorThumbnail = data.author.avatar || '';
                         this.props.onSetAuthor(authorName, authorThumbnail);
                         const instructions = data.instructions || '';
                         const credits = data.description || '';

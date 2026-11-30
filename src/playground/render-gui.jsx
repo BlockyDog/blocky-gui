@@ -15,6 +15,7 @@ const cloudHost = searchParams.get('cloud_host') ||
 const postBlob = (url, blob) => fetch(url, {
     method: 'POST',
     credentials: 'same-origin',
+    keepalive: true,
     headers: {'Content-Type': blob.type || 'application/octet-stream'},
     body: blob
 });
